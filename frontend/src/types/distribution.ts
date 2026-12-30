@@ -1,0 +1,4 @@
+export interface VerifyRow{team_id:number;registration_id:string;team_name:string;college:string;leader_name:string;leader_email:string|null;leader_phone:string|null;member_count:number;team_status:string;has_qr_pass:boolean;ready_email:boolean;ready_whatsapp:boolean;issues:string[];email_status:string|null;whatsapp_status:string|null;last_sent_at:string|null}
+export interface VerifyOut{mail_mode:string;total_teams:number;ready_email:number;ready_whatsapp:number;missing_pass:number;rows:VerifyRow[]}
+export interface SendOut{mail_mode:string;attempted:number;sent:number;mock_sent:number;failed:number;skipped:number;rows:{team_id:number;registration_id:string;recipient:string;status:string;error:string}[]}
+export interface Delivery{id:number;team_id:number;registration_id:string;channel:string;recipient:string;status:string;attempts:number;last_error:string;actor_name:string;created_at:string;sent_at:string|null}

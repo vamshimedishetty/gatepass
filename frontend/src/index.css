@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* Milestone 12 — light cyberpunk theme (React Bits style, adapted, no deps).
+   Light background + dark text for sunlight readability at the gate;
+   cyan/magenta neon accents, monospace headings, glow on primary actions. */
+@theme {
+  --color-app-bg: #f4f7fb;
+  --color-app-surface: #ffffff;
+  --color-app-primary: #0891b2;
+  --color-app-accent: #c026d3;
+  --color-app-text: #0b1220;
+  --color-app-muted: #52627a;
+  --color-app-success: #16a34a;
+  --color-app-warning: #f59e0b;
+  --color-app-error: #dc2626;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+  background-color: #f4f7fb;
+  color: #0b1220;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-image:
+    radial-gradient(560px 320px at -80px -80px, rgba(6, 182, 212, 0.16), transparent 65%),
+    radial-gradient(560px 320px at calc(100% + 80px) -80px, rgba(217, 70, 239, 0.13), transparent 65%),
+    linear-gradient(rgba(8, 145, 178, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 145, 178, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, 34px 34px, 34px 34px;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+h1 { text-transform: uppercase; }
+
+::selection { background: rgba(6, 182, 212, 0.35); }
+
+/* Neon primary buttons: elements using the primary cyan bg get the
+   cyan-to-magenta gradient + glow. Semantic green/red/amber stay solid. */
+.bg-\[\#0891B2\] {
+  background-image: linear-gradient(120deg, #0891b2 0%, #2563eb 55%, #c026d3 130%);
+  box-shadow: 0 0 0 1px rgba(8, 145, 178, 0.45), 0 6px 18px -6px rgba(8, 145, 178, 0.65),
+    0 6px 22px -10px rgba(192, 38, 211, 0.7);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.bg-\[\#0891B2\]:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 1px rgba(8, 145, 178, 0.6), 0 8px 24px -6px rgba(8, 145, 178, 0.8),
+    0 8px 28px -10px rgba(192, 38, 211, 0.85);
+}
+.bg-\[\#0891B2\]:active:not(:disabled) { transform: translateY(1px); }
+.bg-\[\#16A34A\] { box-shadow: 0 6px 18px -8px rgba(22, 163, 74, 0.8); }
+.bg-\[\#DC2626\] { box-shadow: 0 6px 18px -8px rgba(220, 38, 38, 0.75); }
+
+/* Cards: white surface, cyan-tinted border, gradient corner tick */
+.cyber-card {
+  position: relative;
+  border-color: rgba(8, 145, 178, 0.28) !important;
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 10px 28px -18px rgba(8, 145, 178, 0.45);
+}
+.cyber-card::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: 14px;
+  width: 42px; height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #06b6d4, #d946ef);
+  pointer-events: none;
+}
+
+/* React Bits "SpotlightCard" adapted: radial glow follows the cursor */
+.spotlight-card { overflow: hidden; }
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(6, 182, 212, 0.16), rgba(217, 70, 239, 0.07) 45%, transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.spotlight-card:hover::after { opacity: 1; }
+
+/* Inputs: cyan focus glow */
+input, select, textarea {
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #06b6d4 !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.25), 0 0 14px -2px rgba(6, 182, 212, 0.55);
+}
+input[type="checkbox"] { accent-color: #0891b2; }
+
+/* Tables */
+table th {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+}
+table tbody tr { transition: background-color 0.12s ease; }
+table tbody tr:hover { background-color: rgba(6, 182, 212, 0.06); }
+
+/* Scanner neon frame + moving scan line */
+.scanner-frame {
+  position: relative;
+  border: 2px solid rgba(6, 182, 212, 0.75);
+  box-shadow: 0 0 0 1px rgba(217, 70, 239, 0.35), 0 0 26px -4px rgba(6, 182, 212, 0.75),
+    0 0 34px -10px rgba(217, 70, 239, 0.7);
+  min-height: 240px;
+}
+.scanner-frame::after {
+  content: "";
+  position: absolute;
+  left: 6%; right: 6%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #22d3ee, #e879f9, transparent);
+  box-shadow: 0 0 14px 2px rgba(34, 211, 238, 0.8);
+  animation: scan-sweep 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes scan-sweep {
+  0%, 100% { top: 10%; opacity: 0.55; }
+  50% { top: 86%; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanner-frame::after { animation: none; top: 48%; }
+}
+
+/* Success pop for admitted / confirmed states */
+.success-pop { animation: success-pop 0.35s ease; }
+@keyframes success-pop {
+  0% { transform: scale(0.985); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+  60% { transform: scale(1.005); }
+  100% { transform: scale(1); box-shadow: 0 0 0 10px rgba(22, 163, 74, 0); }
+}
+
+/* Gradient brand text */
+.brand-text {
+  background: linear-gradient(95deg, #0e7490, #2563eb 55%, #c026d3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
