@@ -1,7 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   FileSpreadsheet, LayoutDashboard, LogOut, Megaphone, QrCode, ScanLine,
-  ScrollText, Send, UserCog, Users,
+  ScrollText, Send, UserCog, Users, UtensilsCrossed,
 } from 'lucide-react';
 import { getUser, logout } from '../services/authService';
 import type { Role } from '../types/auth';
@@ -14,6 +14,7 @@ const NAV: NavItem[] = [
   { to: '/teams', label: 'Teams', icon: Users, roles: ['admin'] },
   { to: '/import', label: 'Import', icon: FileSpreadsheet, roles: ['admin'] },
   { to: '/distribution', label: 'Distribution', icon: Send, roles: ['admin'] },
+  { to: '/food', label: 'Food', icon: UtensilsCrossed, roles: ['admin'] },
   { to: '/comms', label: 'Announce', icon: Megaphone, roles: ['admin', 'supervisor', 'volunteer'] },
   { to: '/users', label: 'Users', icon: UserCog, roles: ['admin'] },
   { to: '/audit', label: 'Audit', icon: ScrollText, roles: ['admin', 'supervisor'] },

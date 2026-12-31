@@ -11,6 +11,7 @@ class PassDelivery(Base):
     team_id: Mapped[int] = mapped_column(ForeignKey("teams.id", ondelete="CASCADE"), index=True)
     qr_pass_id: Mapped[int | None] = mapped_column(ForeignKey("qr_passes.id", ondelete="SET NULL"), nullable=True)
     channel: Mapped[str] = mapped_column(String(16), index=True)  # email | whatsapp
+    kind: Mapped[str] = mapped_column(String(16), default="entry", index=True)  # entry | food
     recipient: Mapped[str] = mapped_column(String(200), default="")
     status: Mapped[str] = mapped_column(String(24), index=True)  # mock_sent|sent|failed|link_opened|skipped
     attempts: Mapped[int] = mapped_column(Integer, default=1)

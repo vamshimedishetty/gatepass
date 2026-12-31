@@ -13,6 +13,8 @@ import type {
 import { getRules, putRules, type EntryRules } from '../services/operationsService';
 import { getUser } from '../services/authService';
 import HelpAlerts from '../components/HelpAlerts';
+import { foodStats } from '../services/foodService';
+import type { FoodStats } from '../types/food';
 import SpotlightCard from '../components/SpotlightCard';
 
 const STATUS_LABEL: Record<string, string> = {
@@ -34,6 +36,7 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(false);
   const [rules, setRules] = useState<EntryRules | null>(null);
   const [rulesMsg, setRulesMsg] = useState('');
+  const [food, setFood] = useState<FoodStats | null>(null);
   const isAdmin = getUser()?.role === 'admin';
   useEffect(() => { getRules().then(setRules).catch(() => {}); }, []);
 
@@ -45,6 +48,7 @@ export default function DashboardPage() {
         fetchAttendance(search),
       ]);
       setStats(s); setTeams(t); setAttendance(a);
+      foodStats().then(setFood).catch(() => {});
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not load dashboard');
     } finally { setLoading(false); }
@@ -102,6 +106,19 @@ export default function DashboardPage() {
         ))}
         {!stats && !error && <p className="text-sm text-[#52627A]">Loading…</p>}
       </section>
+      {food && food.meals.length > 0 && (
+        <section className="mt-6 cyber-card rounded-2xl border border-orange-200 bg-white p-5 shadow-sm">
+          <h2 className="font-bold text-[#0B1220]">Food coupons
+            {food.open_meal ? ` · open now: ${food.open_meal}` : ' · no meal open'}</h2>
+          <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {food.meals.map((m) => (
+              <div key={m.id} className="rounded-xl bg-orange-50 px-4 py-3">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#9A3412]">{m.name} · {m.status}</p>
+                <p className="mt-1 font-mono text-2xl font-bold">{m.redeemed_count}/{m.eligible_count}</p>
+                <p className="text-xs text-[#52627A]">{m.remaining_count} remaining · {m.starts_at_ist} – {m.ends_at_ist}</p>
+              </div>))}
+          </div>
+        </section>)}
       <HelpAlerts />
       {rules && (
         <section className="mt-6 cyber-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

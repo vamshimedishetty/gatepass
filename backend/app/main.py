@@ -17,9 +17,10 @@ from app.api.auth import router as auth_router, users_router
 from app.api.operations import router as operations_router
 from app.api.distribution import router as distribution_router
 from app.api.comms import router as comms_router
+from app.api.food import router as food_router
 from app.core.config import EXTRA_CORS_ORIGINS
 
-app = FastAPI(title="GatePass API", version="1.1.0")
+app = FastAPI(title="GatePass API", version="1.2.0")
 
 frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
 app.include_router(auth_router)
@@ -31,6 +32,7 @@ app.include_router(attendance_router)
 app.include_router(operations_router)
 app.include_router(distribution_router)
 app.include_router(comms_router)
+app.include_router(food_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[frontend_origin, "http://127.0.0.1:5173", *EXTRA_CORS_ORIGINS],
@@ -44,7 +46,7 @@ def health_payload() -> dict:
     return {
         "status": "ok",
         "service": "gatepass-api",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
     }
 

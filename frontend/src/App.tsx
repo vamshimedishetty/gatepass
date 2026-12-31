@@ -9,6 +9,7 @@ import UsersPage from './pages/UsersPage';
 import AuditPage from './pages/AuditPage';
 import DistributionPage from './pages/DistributionPage';
 import CommsPage from './pages/CommsPage';
+import FoodPage from './pages/FoodPage';
 import AnnouncementBanner from './components/AnnouncementBanner';
 import AuthBar from './components/AuthBar';
 import { getToken, getUser } from './services/authService';
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/teams" element={<Guard roles={['admin']}><TeamsPage /></Guard>} />
           <Route path="/import" element={<Guard roles={['admin']}><ImportPage /></Guard>} />
           <Route path="/distribution" element={<Guard roles={['admin']}><DistributionPage /></Guard>} />
+          <Route path="/food" element={<Guard roles={['admin']}><FoodPage /></Guard>} />
           <Route path="/users" element={<Guard roles={['admin']}><UsersPage /></Guard>} />
           <Route path="/scanner" element={<Guard roles={['admin', 'supervisor', 'volunteer']}><ScannerPage /></Guard>} />
           <Route path="/dashboard" element={<Guard roles={['admin', 'supervisor']}><DashboardPage /></Guard>} />

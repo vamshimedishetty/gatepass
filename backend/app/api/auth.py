@@ -6,6 +6,7 @@ from app.database.session import get_db
 from app.models.attendance import AttendanceRecord
 from app.models.comms import Announcement, AnnouncementRead, HelpRequest
 from app.models.distribution import PassDelivery
+from app.models.food import MealRedemption, MealSession
 from app.models.operations import AuditLog, EntryEvent
 from app.models.user import User
 from app.services.audit import log as audit_log
@@ -130,6 +131,10 @@ def delete_user(user_id: int, db: Session = Depends(get_db),
         .values(requester_user_id=None, requester_name=label),
         update(HelpRequest).where(HelpRequest.resolved_by_user_id == deleted_id)
         .values(resolved_by_user_id=None, resolved_by_name=label),
+        update(MealRedemption).where(MealRedemption.user_id == deleted_id)
+        .values(user_id=None, volunteer_name=label),
+        update(MealSession).where(MealSession.created_by_user_id == deleted_id)
+        .values(created_by_user_id=None),
         sql_delete(AnnouncementRead).where(AnnouncementRead.user_id == deleted_id),
     ]
     for statement in anonymize:

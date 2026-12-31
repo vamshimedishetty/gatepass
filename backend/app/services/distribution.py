@@ -67,10 +67,10 @@ def whatsapp_link(team: Team) -> tuple[str, str, str] | None:
     msg = pass_message(team) + "\n\n(Attach the QR pass PNG/PDF downloaded from the admin panel before sending.)"
     return phone, msg, f"https://wa.me/{phone}?text={quote(msg)}"
 
-def _record(db, team, qr_pass, channel, recipient, status, user, error=""):
+def _record(db, team, qr_pass, channel, recipient, status, user, error="", kind="entry"):
     now = datetime.now(timezone.utc)
     row = PassDelivery(team_id=team.id, qr_pass_id=qr_pass.id if qr_pass else None,
-                       channel=channel, recipient=recipient or "", status=status,
+                       channel=channel, kind=kind, recipient=recipient or "", status=status,
                        last_error=error[:2000],
                        actor_user_id=getattr(user, "id", None),
                        actor_name=getattr(user, "display_name", "system"),
@@ -129,7 +129,7 @@ def send_email_to_team(db: Session, team: Team, user) -> dict:
 
 def latest_status(db: Session) -> dict[tuple[int, str], PassDelivery]:
     rows = db.scalars(select(PassDelivery).order_by(PassDelivery.id)).all()
-    return {(r.team_id, r.channel): r for r in rows}  # later rows win
+    return {(r.team_id, r.channel, getattr(r, "kind", "entry")): r for r in rows}  # later rows win
 
 def verify_rows(db: Session) -> list[dict]:
     latest = latest_status(db)
@@ -150,8 +150,8 @@ def verify_rows(db: Session) -> list[dict]:
             issues.append("Leader WhatsApp number missing/invalid")
         if team.qr_pass is None:
             issues.append("QR pass not generated yet")
-        email_row = latest.get((team.id, "email"))
-        wa_row = latest.get((team.id, "whatsapp"))
+        email_row = latest.get((team.id, "email", "entry"))
+        wa_row = latest.get((team.id, "whatsapp", "entry"))
         last = max([r.sent_at for r in (email_row, wa_row) if r and r.sent_at], default=None)
         out.append({
             "team_id": team.id, "registration_id": team.registration_id,

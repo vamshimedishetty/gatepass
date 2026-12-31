@@ -3,7 +3,7 @@
 QR-based entry management for a 24-hour hackathon (March 2027).
 Built incrementally, one milestone at a time.
 
-**Current status: Milestone 12 — Interface Refresh, light cyberpunk (complete).**
+**Current status: Milestone 13 — Food Coupons (complete).**
 Teams and participants are stored in Supabase cloud PostgreSQL through the
 FastAPI backend. Each team gets exactly one active QR entry pass (token
 only, no personal data in the QR) with PNG/PDF downloads. Registration
@@ -25,8 +25,7 @@ every such action lands in the audit log. The Distribution page verifies
 leader contacts, bulk-generates passes, one-click emails leaders
 (mock mode by default — nothing real sent until MAIL_MODE=smtp), opens
 manual WhatsApp links, tracks every delivery with resend, and bulk-
-downloads all passes as a ZIP. Deploy prep is ready (Vercel frontend +
-Render/Railway backend, see docs/DEPLOY.md) but nothing is deployed yet;
+downloads all passes as a ZIP. Deployed live for demo (Vercel frontend + Render backend, see docs/DEPLOY.md);
 rehearsal steps are in docs/REHEARSAL-CHECKLIST.md. The interface is a light cyberpunk theme (React Bits style, adapted
 in-house): sidebar on desktop, bottom nav on phone, spotlight dashboard
 cards, neon scanner frame — UI only, no functionality change
@@ -35,7 +34,17 @@ announcements + help alerts + team notes (no group chat): admin/supervisor
 post announcements that banner on every volunteer's screen (15s polling,
 mark-read), volunteers raise categorized help requests from the Scanner
 page that alert on the admin Dashboard until resolved, and admin can pin
-a note on a team that the volunteer sees in red when scanning its QR.
+a note on a team that the volunteer sees in red when scanning its QR. Food coupons (Milestone 13,
+docs/MILESTONE-13.md): separate food QR per member sent to the team
+leader as one PDF; admin adds every meal session manually in IST
+(for example Lunch Day 1, Dinner, Breakfast, Lunch Day 2; overlaps
+blocked so only one meal is open at a time); scanner Food mode auto-redeems the currently open
+meal on scan with no ticking, duplicate scans are blocked in the
+database, remaining meals are shown, supervisor override needs a
+reason and is audit-logged, and an only-entered-members toggle can
+require gate check-in before food. Admin can delete an unredeemed meal
+session; a meal with redemptions cannot be deleted (history preserved,
+deactivate instead). Dashboard shows per-meal counts.
 
 ## First admin setup (Milestone 8, one time)
 

@@ -27,7 +27,7 @@ export default function LandingPage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center px-6 py-16">
       <p className="text-sm font-semibold uppercase tracking-wide text-[#0891B2]">
-        Milestone 12 — Interface Refresh
+        Milestone 13 — Food Coupons
       </p>
       <h1 className="brand-text mt-2 text-4xl font-bold tracking-tight">
         GatePass

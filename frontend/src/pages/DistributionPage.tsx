@@ -2,6 +2,7 @@ import {useCallback,useEffect,useState} from 'react';
 import {Download,Mail,MessageCircle,QrCode,RefreshCw,Send} from 'lucide-react';
 import {bulkGenerate,downloadBulkZip,getVerify,listDeliveries,resendEmail,sendAllEmail,whatsappLink} from '../services/distributionService';
 import type {Delivery,VerifyOut} from '../types/distribution';
+import {downloadTeamFoodPdf,foodWhatsappLink,resendFoodEmail} from '../services/foodService';
 
 const badge=(s:string|null)=>!s?<span className="text-[#52627A]">not sent</span>:
  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${s==='failed'||s==='skipped'?'bg-red-50 text-[#DC2626]':s==='mock_sent'?'bg-amber-50 text-[#F59E0B]':'bg-green-50 text-[#16A34A]'}`}>{s.replace('_',' ')}</span>;
@@ -47,6 +48,13 @@ export default function DistributionPage(){
     <td className="px-4 py-3"><div className="flex gap-2">
      <button disabled={!!busy||!r.ready_email} title="Resend email" onClick={()=>run(`re${r.team_id}`,async()=>{const x=await resendEmail(r.team_id);return `${r.registration_id}: ${x.rows[0]?.status}`})}
       className="flex items-center gap-1 rounded-lg border border-cyan-200 px-2 py-1 font-semibold disabled:opacity-40"><Mail size={14}/> Resend</button>
+     <button disabled={!!busy||!r.ready_email} title="Resend food passes email to leader" onClick={()=>run(`fre${r.team_id}`,async()=>{const x=await resendFoodEmail(r.team_id);return `${r.registration_id} food: ${x.rows[0]?.status}`})}
+      className="flex items-center gap-1 rounded-lg border border-orange-200 px-2 py-1 font-semibold disabled:opacity-40"><Mail size={14}/> Food mail</button>
+     <button disabled={!!busy||!r.ready_whatsapp} title="Open WhatsApp with food passes message (attach food PDF before sending)"
+      onClick={()=>run(`fwa${r.team_id}`,async()=>{const x=await foodWhatsappLink(r.team_id);window.open(x.wa_link,'_blank');return `Food WhatsApp opened for ${r.registration_id}. Attach the food PDF before sending.`})}
+      className="flex items-center gap-1 rounded-lg border border-orange-200 px-2 py-1 font-semibold disabled:opacity-40"><MessageCircle size={14}/> Food WA</button>
+     <button disabled={!!busy} title="Download member food passes PDF" onClick={()=>run(`fpdf${r.team_id}`,async()=>{await downloadTeamFoodPdf(r.team_id,r.registration_id);return `${r.registration_id} food PDF downloaded.`})}
+      className="flex items-center gap-1 rounded-lg border border-orange-200 px-2 py-1 font-semibold disabled:opacity-40"><Download size={14}/> Food PDF</button>
      <button disabled={!!busy||!r.ready_whatsapp} title="Open WhatsApp with message (attach pass PNG/PDF before sending)"
       onClick={()=>run(`wa${r.team_id}`,async()=>{const x=await whatsappLink(r.team_id);window.open(x.wa_link,'_blank');return `WhatsApp opened for ${r.registration_id}. Attach the pass file before sending.`})}
       className="flex items-center gap-1 rounded-lg border border-cyan-200 px-2 py-1 font-semibold disabled:opacity-40"><MessageCircle size={14}/> WhatsApp</button>
